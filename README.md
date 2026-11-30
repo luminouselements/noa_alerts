@@ -162,3 +162,8 @@ lock contention, Meshtastic connection failures, and broadcast attempts.
 Do not expose Meshtastic node credentials or private network information in
 issues or committed configuration. Restrict the node's TCP interface to trusted
 devices. Runtime configuration and logs may contain local network details.
+See [SECURITY.md](./SECURITY.md) for private vulnerability reporting.
+
+## License
+
+This project is distributed under the [MIT License](./LICENSE).
