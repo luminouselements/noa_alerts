@@ -67,7 +67,7 @@ Edit `.env` before the first run. The script loads `.env` automatically when
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `NOAA_ZONE` | `FLC057` | NOAA weather-zone ID. |
+| `NOAA_ZONE` | `FLC057` | One or more comma-separated NOAA weather-zone IDs, for example `FLC057,FLC055`. |
 | `MESHTASTIC_NODE_IP` | `192.0.2.1` | Host name or IP address of the Meshtastic node. Replace this documentation-only placeholder with your node's address. |
 | `MESHTASTIC_CHANNEL` | `2` | Channel index configured on the Meshtastic node. |
 | `MAX_MESSAGE_LENGTH` | `200` | Maximum number of characters in a broadcast. |
@@ -84,9 +84,10 @@ Edit `.env` before the first run. The script loads `.env` automatically when
 | `LOCK_EXPIRY_MINUTES` | `5` | Age after which an expired local lock is cleared. |
 | `GLOBAL_MUTEX_LOCK` | `/tmp/meshtastic-node.lock` | Shared Meshtastic radio lock path. |
 
-Find an active NOAA zone by state or county at
+Find active NOAA zones by state at
 <https://api.weather.gov/zones?area=FL>. The script uses the zone endpoint
-parameter, so use a zone ID such as `FLC057`, not a zone name or county name.
+parameter, so use zone IDs such as `FLC057`, not zone names or county names.
+Separate multiple IDs with commas.
 
 ## Run
 
@@ -154,8 +155,6 @@ lock contention, Meshtastic connection failures, and broadcast attempts.
 - Test with `python noa_alerts.py` before installing a scheduler.
 - Verify log and cache permissions on the deployment host.
 - Back up `processed_alerts.txt` if the alert history is operationally important.
-- Choose and add a license before publishing if you want others to reuse or
-  redistribute the project.
 
 ## Security
 

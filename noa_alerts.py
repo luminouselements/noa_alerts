@@ -34,7 +34,7 @@ except ImportError:  # pragma: no cover - optional dependency
 load_dotenv(find_dotenv())
 
 # NOAA Configuration
-NOAA_ZONE = os.environ.get("NOAA_ZONE", "FLC057")
+NOAA_ZONE = ",".join(z.strip() for z in os.environ.get("NOAA_ZONE", "FLC057").split(",") if z.strip())
 
 NOAA_URL = (
     f"https://api.weather.gov/alerts/active"
