@@ -84,10 +84,38 @@ Edit `.env` before the first run. The script loads `.env` automatically when
 | `LOCK_EXPIRY_MINUTES` | `5` | Age after which an expired local lock is cleared. |
 | `GLOBAL_MUTEX_LOCK` | `/tmp/meshtastic-node.lock` | Shared Meshtastic radio lock path. |
 
-Find active NOAA zones by state at
-<https://api.weather.gov/zones?area=FL>. The script uses the zone endpoint
-parameter, so use zone IDs such as `FLC057`, not zone names or county names.
-Separate multiple IDs with commas.
+### Finding the right zone
+
+NOAA has different zone types for different alert coverage. Browse Florida
+zones at <https://api.weather.gov/zones?area=FL>, then choose the zone IDs
+relevant to the hazards and locations you want to monitor. A county code,
+public forecast zone, and marine zone are not interchangeable; you may need
+more than one. For example, a Hillsborough County and Tampa Bay setup could
+use:
+
+| Code | Type | Example coverage |
+| --- | --- | --- |
+| `FLC057` | County | Hillsborough County (for example, county-based tornado, severe storm, or flash flood alerts) |
+| `FLZ151` | Public forecast zone | Coastal Hillsborough |
+| `FLZ251` | Public forecast zone | Inland Hillsborough |
+| `GMZ830` | Marine zone | Tampa Bay waters (for marine alerts) |
+
+These are example zones; choose according to the area and alert types you need.
+For a specific location, query NOAA's points endpoint with its latitude and
+longitude, for example
+<https://api.weather.gov/points/27.9506,-82.4572> for Tampa. The response
+includes `county`, `forecastZone`, and `fireWeatherZone` URLs; use the zone ID
+at the end of the relevant URL. NOAA's zone catalog is also available at
+<https://api.weather.gov/zones?area=FL>.
+
+Set `NOAA_ZONE` to one ID or a comma-separated list, with no spaces required,
+for example:
+
+```dotenv
+NOAA_ZONE=FLC057,FLZ151,FLZ251,GMZ830
+```
+
+Use zone IDs such as `FLC057`, not zone names or county names.
 
 ## Run
 
